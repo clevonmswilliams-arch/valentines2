@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day 💘</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        color: #fff;
+        text-align: center;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 0.5em;
+        text-shadow: 2px 2px #ff4d6d;
+    }
+    p {
+        font-size: 1.3em;
+        margin-bottom: 1.5em;
+        max-width: 600px;
+    }
+    .heart {
+        font-size: 4em;
+        animation: beat 1s infinite;
+    }
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        background-color: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+    button:hover {
+        transform: scale(1.1);
+    }
+    .hearts-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .heart-fall {
+        position: absolute;
+        font-size: 2em;
+        animation: fall 5s linear infinite;
+        opacity: 0.8;
+    }
+    @keyframes fall {
+        0% { transform: translateY(-50px) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<h1>I love you, my love ❤️</h1>
+<p>
+I wish we can stay us till death do us part. I enjoy talking to you always, and I wish to continue making memories with you, Aliyah Philip.
+</p>
+<button id="loveButton">Click me 💖</button>
+
+<div class="hearts-container" id="heartsContainer"></div>
+
+<audio id="loveSong" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+    const button = document.getElementById('loveButton');
+    const heartsContainer = document.getElementById('heartsContainer');
+    const loveSong = document.getElementById('loveSong');
+
+    button.addEventListener('click', () => {
+        // Change the page to Valentine message
+        document.body.innerHTML = `
+            <h1>Happy Valentine's Day, Aliyah! 💘</h1>
+            <p>Forever making memories together 💕</p>
+            <div class="hearts-container" id="heartsContainer"></div>
+            <audio id="loveSong" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" autoplay loop></audio>
+        `;
+
+        const container = document.getElementById('heartsContainer');
+
+        // Add falling hearts
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = 20 + Math.random() * 30 + 'px';
+            heart.textContent = '❤️';
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                container.removeChild(heart);
+            }, 5000);
+        }, 300);
+
+        // Play music
+        document.getElementById('loveSong').play();
+    });
+</script>
+
+</body>
+</html>
